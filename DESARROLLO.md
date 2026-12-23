@@ -4,7 +4,7 @@ El README de la raíz presenta el perfil de GitHub. La página se construye con 
 
 ## Actualización
 
-Con Node.js 24, ejecuta `npm ci` y `npm run dev`. Los textos están en `src/main.jsx`, la portada en `src/Skyline.jsx`, el terminal simulado en `src/Macintosh.jsx`, los proyectos personales y habilidades en `src/Showcase.jsx`, el contacto en `src/Contact.jsx` y los estilos en `src/style.css`.
+Con Node.js 24, ejecuta `npm ci` y `npm run dev`. Los textos están en `src/main.jsx`, la portada en `src/Skyline.jsx`, el terminal simulado en `src/Macintosh.jsx`, los proyectos personales en `src/Showcase.jsx`, las habilidades en `src/Skills.jsx`, la experiencia y la formación en `src/TrackRecord.jsx`, el contacto en `src/Contact.jsx` y los estilos en `src/style.css`.
 
 Ejecuta `npm test` y `npm run build`. Incluye el archivo generado `docs/index.html` junto con los cambios de código en el commit. Es un HTML autónomo que también se puede abrir en local. Para cambiar el perfil edita el README. La imagen estática de GitHub está en `assets/portada.png`.
 
@@ -28,3 +28,7 @@ La mascota usa la hoja de sprites original de Lynx. El terminal funciona en el n
 - `src/commands.mjs` agrupa entradas del terminal. Las respuestas son locales. Los comandos desconocidos reciben una broma en el idioma activo.
 - `src/TokenDrop.jsx` contiene el minijuego. Para empezar, escribe `jugar` o `game` y confirma en la pantalla. Mueve a Lynx con las flechas, A y D, el ratón o el dedo. Atrapa diez monedas y esquiva las X. Con Escape o Terminal vuelves al historial.
 - `src/TokenMeter.jsx` cuenta los tokens de las secciones principales. El marcador animado se activa al llegar al pie de página y ofrece repetir el recuento.
+
+- `src/Keyboard.jsx` escucha las pulsaciones que llegan a la pantalla del Macintosh. El teclado táctil permite introducir comandos y usar las flechas del minijuego sin abrir el teclado del sistema.
+- `src/certificates/` contiene vistas de las tres credenciales de HackerRank. Cada una se enlaza con su comprobante oficial. El curso CS50x figura de forma independiente.
+- `src/retrieve.mjs` ilustra la recuperación léxica sobre notas locales del portfolio. Se muestra el fragmento encontrado y su repositorio de origen.

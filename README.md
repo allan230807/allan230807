@@ -20,6 +20,16 @@ Mi primer proyecto de machine learning. Usé Python y datos históricos de la NB
 
 Automaticé el análisis periódico de datos de mercado con Python, Flask y APScheduler. Cuando se cumplen las condiciones programadas, el bot envía una alerta por Telegram.
 
+## Experiencia en equipo
+
+En [Colisiones California](https://github.com/nahomiherrera1515-beep/Colisiones-California) trabajé en el modelo de datos, las exportaciones a Parquet, las cargas en la nube y un cuestionario en vivo con Streamlit y MotherDuck. [Ver mis contribuciones](https://github.com/nahomiherrera1515-beep/Colisiones-California/commits/main/?author=allan230807) · [Ver los nueve proyectos](https://allan230807.github.io/allan230807/#experiencia)
+
+## Formación
+
+- **Universidad Central de Venezuela** · Ciencias Actuariales, en curso.
+- **Harvard CS50x** · Curso completado. Por restricciones regionales no recibí el certificado.
+- **HackerRank** · [Python (Basic)](https://www.hackerrank.com/certificates/92ca836bbc3e) · [SQL (Basic)](https://www.hackerrank.com/certificates/84a4c588f2df) · [SQL (Intermediate)](https://www.hackerrank.com/certificates/9213ca73f0fa)
+
 ## Habilidades y experiencia
 
 - **IA aplicada** · Implementación de modelos, MCP, RAG y automatización de procesos.

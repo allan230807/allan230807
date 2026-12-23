@@ -6,7 +6,7 @@ const bound=n=>Math.max(12,Math.min(188,n));
 
 // One falling item per lane at a time. All game coordinates are in a fixed
 // 200 × 100 space, independent of the CRT's CSS size and device pixel ratio.
-export default function TokenDrop({en,onExit}){
+export default function TokenDrop({en,onExit,gameKey}){
   const canvas=useRef(null),player=useRef({}),button=useRef(null);
   const [mode,setMode]=useState('intro'),[score,setScore]=useState(0),[lives,setLives]=useState(3);
   const playing=mode==='play';
@@ -63,6 +63,14 @@ export default function TokenDrop({en,onExit}){
     frame=requestAnimationFrame(paint);
     return ()=>{watch.disconnect();cancelAnimationFrame(frame)};
   },[playing]);
+  useEffect(()=>{
+    gameKey.current=key=>{
+      if(!playing){if(key==='Enter'||key===' ')start();return}
+      const direction=['a','A','ArrowLeft'].includes(key)?-1:['d','D','ArrowRight'].includes(key)?1:0;
+      if(direction){const c=player.current;c.dir=0;c.target=bound(c.target+direction*26)}
+    };
+    return ()=>{gameKey.current=null};
+  },[playing,gameKey]);
   function position(e){
     const box=e.currentTarget.getBoundingClientRect();
     player.current.target=bound(200*(e.clientX-box.left)/box.width);player.current.dir=0;

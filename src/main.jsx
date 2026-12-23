@@ -10,7 +10,9 @@ import Macintosh from './Macintosh';
 import TokenMeter from './TokenMeter';
 import {Court,AlertArt} from './ProjectArt';
 import Mascot from './Mascot';
-import {Skills,Hobbies} from './Showcase';
+import {Hobbies} from './Showcase';
+import Skills from './Skills';
+import {Experience,Education} from './TrackRecord';
 import Contact from './Contact';
 import {tokenize} from './tokenize.mjs';
 
@@ -43,7 +45,7 @@ function Counter({en}){
 }
 
 function Navigation({en,select}){
-  const links=[['proyectos','Proyectos','Projects'],['habilidades','Habilidades','Skills'],['sobre-mi','Sobre mí','About'],['hobbies','Hobbies','Hobbies'],['contacto','Contacto','Contact']];
+  const links=[['proyectos','Proyectos','Projects'],['habilidades','Habilidades','Skills'],['experiencia','Experiencia','Experience'],['formacion','Formación','Education'],['sobre-mi','Sobre mí','About'],['hobbies','Hobbies','Hobbies'],['contacto','Contacto','Contact']];
   return <nav aria-label={en?'Sections':'Secciones'}>
     <div className="mast">
       <a href="#inicio" className="logo"><span aria-hidden="true">~/</span>allan230807</a>
@@ -167,6 +169,8 @@ function App(){
     <main>
       <Projects en={en} still={still}/>
       <Skills en={en}/>
+      <Experience en={en}/>
+      <Education en={en}/>
       <About en={en} setNight={setNight} still={still}/>
       <Hobbies en={en}/>
       <Contact en={en}/>

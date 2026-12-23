@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 
+import Keyboard from './Keyboard';
 import TokenDrop from './TokenDrop';
 import {commands,shortcuts,commandKey,simulatedReply} from './commands.mjs';
 
@@ -33,6 +34,7 @@ function response(command,en){
 export default function Macintosh({en,setNight}){
   const [game,setGame]=useState(false);
   const [lines,show]=useState([]),[cmd,write]=useState(''),[rain,matrix]=useState(false);
+  const host=useRef(null),gameKey=useRef(null);
   const history=useRef([]),cursor=useRef(0),display=useRef(null),input=useRef(null);
   useEffect(()=>{if(display.current)display.current.scrollTop=display.current.scrollHeight},[lines,en,game]);
   useEffect(()=>{
@@ -63,17 +65,49 @@ export default function Macintosh({en,setNight}){
       if(match){e.preventDefault();write(match)}
     }else if(e.key==='Escape'){write('');matrix(false)}
   }
-  function exitGame(){
-    setGame(false);requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
+  function press(key){
+    if(game){
+      if(key==='Escape')exitGame();
+      else gameKey.current?.(key);
+      return;
+    }
+    const field=input.current;
+    if(!field)return;
+    if(!matchMedia('(pointer:coarse)').matches)field.focus({preventScroll:true});
+    if(key==='Enter'){run(cmd);return}
+    if(['Tab','Escape','ArrowUp','ArrowDown'].includes(key)){
+      keyboard({key,preventDefault(){}});return;
+    }
+    let start=field.selectionStart??cmd.length,end=field.selectionEnd??cmd.length;
+    if(key==='ArrowLeft'||key==='ArrowRight'){
+      const pos=key==='ArrowLeft'?Math.max(0,start-(start===end?1:0)):Math.min(cmd.length,end+(start===end?1:0));
+      field.setSelectionRange(pos,pos);
+      return;
+    }
+    if(key==='Backspace'){
+      if(start===end)start=Math.max(0,start-1);
+      key='';
+    }
+    const next=cmd.slice(0,start)+key+cmd.slice(end);
+    if(next.length>field.maxLength)return;
+    write(next);
+    const pos=start+key.length;
+    requestAnimationFrame(()=>{
+      if(field.value===next){field.setSelectionRange(pos,pos);field.scrollLeft=field.scrollWidth}
+      if(display.current)display.current.scrollTop=display.current.scrollHeight;
+    });
   }
-  return <div className="mac" id="macintosh">
+  function exitGame(){
+    setGame(false);if(!matchMedia('(pointer:coarse)').matches)requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
+  }
+  return <div ref={host} className="mac" id="macintosh">
     <div className="cabinet"><div className="bezel">
       <div className="shell" onClick={()=>{if(!game&&!getSelection()?.toString())input.current?.focus({preventScroll:true})}}>
         <div className="macbar">
           <span>{game?'Token Drop':'Terminal'}</span>
           <button onClick={()=>game?exitGame():run('game')}>{game?'← Terminal':en?'Play ▶':'Jugar ▶'}</button>
         </div>
-        {game?<TokenDrop en={en} onExit={exitGame}/>:
+        {game?<TokenDrop en={en} onExit={exitGame} gameKey={gameKey}/>:
         <div ref={display} className="console">
           <div className="startup"><span className="smile" aria-hidden="true">:)</span><span>Allan OS 1.0<br/>{en?'Welcome!':'¡Bienvenido!'}</span></div>
           <span className="motd">{en?'Type help or game.':'Escribe ayuda o jugar.'}</span>
@@ -96,11 +130,11 @@ export default function Macintosh({en,setNight}){
     <div className="foot"><i/></div>
     <div className="desk">
       <div className="keybed">
-        <div aria-hidden="true" className="keys">{Array.from({length:39},(_,i)=><i key={i}/>)}</div>
+        <Keyboard en={en} host={host} game={game} press={press}/>
         <div className="shortcuts">{['whoami','lynx','matrix',en?'game':'jugar'].map(c=><button key={c} onClick={()=>{
           if(game)setGame(false);
           run(c);
-          if(commandKey(c)!=='game')requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
+          if(commandKey(c)!=='game'&&!matchMedia('(pointer:coarse)').matches)requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
         }}>{c}</button>)}</div>
       </div>
       <div className="mouse" aria-hidden="true"/>

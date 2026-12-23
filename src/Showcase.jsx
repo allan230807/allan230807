@@ -1,36 +1,5 @@
-import React,{useState} from 'react';
+import React from 'react';
 import game from './truco.jpg';
-
-const skills=[
-  ['IA','AI','#ffb477','M4 4h16v16H4z M8 1v3m4-3v3m4-3v3M8 20v3m4-3v3m4-3v3M1 8h3m-3 4h3m-3 4h3m16-8h3m-3 4h3m-3 4h3M8 9v2m8-2v2m-7 4h6','Inteligencia artificial','Artificial intelligence','Implementación de modelos en PyTorch. En Lynx trabajo desde la división del texto en tokens hasta la evaluación de las respuestas generadas.','I implement models in PyTorch. On Lynx I work on everything from splitting text into tokens to evaluating generated responses.','#lynx','Lynx-80M'],
-  ['Python','Python','#92c8fa','M12 3H7v8h10V3H9 M5 7H2v10h4m6 4h5v-8H7v8h8m4-4h3V7h-3M10 6h1m2 12h1','Python','Python','Preparo datos, entreno modelos y automatizo tareas. En Alerts Bot programé un análisis periódico con avisos por Telegram.','I prepare data, train models and automate tasks. In Alerts Bot I scheduled recurring analyses with Telegram notifications.','#alerts','Alerts Bot'],
-  ['SQL','SQL','#88e5c2','M4 5v14l4 2h8l4-2V5l-4-2H8zM4 5l4 2h8l4-2M4 12l4 2h8l4-2','SQL','SQL','Consultas y diseño de tablas relacionadas. En 333 Joyas separé las piezas, categorías y fotos en PostgreSQL para gestionar el catálogo.','I write queries and design relational tables. In 333 Joyas I organized products, categories and photos in PostgreSQL to manage the catalog.','#hobbies','333 Joyas'],
-  ['Power BI','Power BI','#ffd77d','M3 21V12h4v9zm7 0V7h4v14zm7 0V2h4v19z','Power BI','Power BI','Organizo datos y construyo informes interactivos para comparar indicadores, explorar tendencias y detectar cambios relevantes.','I organize data and build interactive reports to compare metrics, explore trends and spot meaningful changes.'],
-  ['MCP','MCP','#b7a1fb','M2 7h6v10H2zM16 2h6v6h-6zm0 14h6v6h-6zM8 12h4V5h4m-4 7v7h4','Model Context Protocol','Model Context Protocol','Conecto asistentes de IA con herramientas y fuentes de datos para que puedan consultar información y ejecutar tareas concretas.','I connect AI assistants to tools and data sources so they can retrieve information and carry out specific tasks.'],
-  ['RAG','RAG','#ffabad','M3 2h12v5M3 2v17h5M6 6h6M6 10h3m-3 4h2m4-3h6v2h2v5h-2v2h-6v-2h-2v-5h2zm6 8 4 4','Generación aumentada por recuperación','Retrieval-augmented generation','Recupero fragmentos relevantes de una colección de documentos y los uso como contexto para que el modelo pueda responder con información de esas fuentes.','I retrieve relevant passages from documents and use them as context so a model can answer questions using those sources.'],
-  ['React','React','#83dce8','M8 5 2 12l6 7m8-14 6 7-6 7M14 3l-4 18','React y TypeScript','React and TypeScript','Construyo interfaces con componentes reutilizables. El selector de idioma, las animaciones y el terminal de esta página funcionan con React.','I build interfaces with reusable components. React powers the language switcher, animations and terminal on this page.','#sobre-mi','Terminal'],
-  ['GitHub','GitHub','#e1cfed','M4 3h5v5H4zm0 13h5v5H4zM15 3h5v5h-5zM6.5 8v8m11-8v4h-11','Git y GitHub','Git and GitHub','Gestiono repositorios y ramas, resuelvo conflictos y publico versiones. Este portfolio y el README de mi perfil se mantienen en un mismo repositorio.','I manage repositories and branches, resolve conflicts and publish releases. This site and my profile README share a repository.','https://github.com/allan230807/allan230807','GitHub']
-];
-
-export function Skills({en}){
-  const [active,choose]=useState(0);
-  const skill=skills[active];
-  return <section id="habilidades">
-    <h2>{en?'Skills and experience':'Habilidades y experiencia'}</h2>
-    <div className="skillrack">
-      <div className="programs" role="group" aria-label={en?'Choose a skill':'Elige una habilidad'}>
-        {skills.map((item,i)=><button key={item[0]} style={{'--ink':item[2]}} aria-pressed={active===i} aria-controls="skill-detail" onClick={()=>choose(i)}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" strokeWidth="1.7" stroke="currentColor" strokeLinejoin="round" fill="none"><path d={item[3]}/></svg>{item[en?1:0]}
-        </button>)}
-      </div>
-      <div className="readout" id="skill-detail" style={{'--ink':skill[2]}} aria-live="polite">
-        <div key={skill[0]}><small>0{active+1} / 08</small>
-        <h3>{skill[en?5:4]}</h3><p>{skill[en?7:6]}</p>
-        {skill[8]&&<a href={skill[8]}>{skill[9]} {skill[8].startsWith('#')?'→':'↗'}</a>}</div>
-      </div>
-    </div>
-  </section>
-}
 
 function Island(){
   return <svg viewBox="0 0 160 90" aria-hidden="true" shapeRendering="crispEdges">
