@@ -7,6 +7,7 @@ import '@fontsource/pixelify-sans/latin-700.css';
 import './style.css';
 import Skyline from './Skyline';
 import Macintosh from './Macintosh';
+import Aquarium from './Aquarium';
 import TokenMeter from './TokenMeter';
 import {Court,AlertArt} from './ProjectArt';
 import Mascot from './Mascot';
@@ -31,7 +32,7 @@ function Navigation({en,select}){
     document.addEventListener('focusin',close);
     return ()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('focusin',close)};
   },[open]);
-  const links=[['proyectos','Proyectos','Projects'],['habilidades','Habilidades','Skills'],['experiencia','Experiencia','Experience'],['formacion','Formación','Education'],['sobre-mi','Sobre mí','About'],['macintosh','Macintosh','Macintosh'],['hobbies','Hobbies','Hobbies'],['contacto','Contacto','Contact']];
+  const links=[['proyectos','Proyectos','Projects'],['habilidades','Habilidades','Skills'],['experiencia','Experiencia','Experience'],['formacion','Formación','Education'],['sobre-mi','Sobre mí','About'],['macintosh','Macintosh','Macintosh'],['hobbies','Hobbies','Hobbies'],['pecera','Pecera','Aquarium'],['contacto','Contacto','Contact']];
   return <nav ref={menu} onClick={e=>{if(e.target.closest('a'))setOpen(false)}}
     onKeyDown={e=>{if(open&&e.key==='Escape'){setOpen(false);toggle.current.focus()}}} aria-label={en?'Sections':'Secciones'}>
     <div className="mast">
@@ -179,6 +180,7 @@ function App(){
       <Education en={en}/>
       <About en={en} setNight={setNight} still={still}/>
       <Hobbies en={en}/>
+      <Aquarium en={en} still={still}/>
       <Contact en={en}/>
     </main>
     <TokenMeter en={en} still={still}/>

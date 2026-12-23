@@ -32,6 +32,8 @@ La mascota usa la hoja de sprites original de Lynx. El terminal funciona en el n
 - `src/certificates/` contiene vistas de las tres credenciales de HackerRank. Cada una se enlaza con su comprobante oficial. El curso CS50x figura de forma independiente.
 - `src/retrieve.mjs` ilustra la recuperación léxica sobre notas locales del portfolio. Se muestra el fragmento encontrado y su repositorio de origen.
 
+- `src/Aquarium.jsx` dibuja la pecera y los sprites en Canvas. `src/reef.mjs` asigna cada bocado al pez libre más cercano. La partida se conserva al girar el teléfono y los peces descansan fuera de pantalla. Con movimiento reducido, los bocados se cuentan al instante.
+
 ## Métricas reproducibles
 
 - **NBA Analytics** · En [games.csv](https://github.com/allan230807/NBA-analytics-proyect/blob/main/archive/games.csv), filtra `SEASON` entre 2018 y 2021 inclusive. Hay 5.257 filas y 5.228 valores distintos de `GAME_ID`. La cifra describe el conjunto de datos. El tablero permite consultar ejemplos.
