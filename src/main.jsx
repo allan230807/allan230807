@@ -6,7 +6,10 @@ import '@fontsource/vt323/latin-400.css';
 import '@fontsource/pixelify-sans/latin-700.css';
 import './style.css';
 import Skyline from './Skyline';
-import Aquarium from './Aquarium';
+import Laptop from './Laptop';
+import Mascot from './Mascot';
+import {Skills,Hobbies} from './Showcase';
+import Contact from './Contact';
 import {tokenize} from './tokenize.mjs';
 
 const github='https://github.com/allan230807';
@@ -14,7 +17,7 @@ function External({href,children}){
   return <a href={href} target="_blank" rel="noopener noreferrer">{children} <span aria-hidden="true">↗</span></a>
 }
 
-function Counter(){
+function Counter({en}){
   const [counter,show]=useState([30,'Visitas']);
   useEffect(()=>{
     const local=()=>{
@@ -32,78 +35,50 @@ function Counter(){
       show([value+29,'Visitas']);
     }).catch(local);
   },[]);
-  return <div className="counter" title="Contador retro que empieza en 30. Cada carga suma una visita.">
-    <small>{counter[1]}</small><span>{String(counter[0]).padStart(6,'0')}</span>
+  return <div className="counter" title={en?'Retro counter starting at 30. Each page load counts as a visit.':'Contador retro que empieza en 30. Cada carga suma una visita.'}>
+    <small>{en?(counter[1]==='Visitas'?'Visits':'Local visits'):counter[1]}</small><span>{String(counter[0]).padStart(6,'0')}</span>
   </div>
 }
 
-function Navigation({still,toggle}){
-  return <nav aria-label="Secciones">
+function Navigation({en,select}){
+  const links=[['proyectos','Proyectos','Projects'],['habilidades','Habilidades','Skills'],['sobre-mi','Sobre mí','About'],['hobbies','Hobbies','Hobbies'],['contacto','Contacto','Contact']];
+  return <nav aria-label={en?'Sections':'Secciones'}>
     <div className="mast">
       <a href="#inicio" className="logo"><span aria-hidden="true">~/</span>allan230807</a>
       <div className="right">
-        <button onClick={toggle} aria-pressed={still} title={still?'Activar animaciones':'Pausar animaciones'}>{still?'▶ Animar':'Ⅱ Pausa'}</button>
+        <div className="languages" role="group" aria-label={en?'Language':'Idioma'}>
+          <button lang="es" aria-label="Español" aria-pressed={!en} onClick={()=>select(false)}>ES</button>
+          <button lang="en" aria-label="English" aria-pressed={en} onClick={()=>select(true)}>EN</button>
+        </div>
         <External href={github}>GitHub</External>
       </div>
     </div>
-    <div className="links">
-      <a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a>
-      <a href="#sobre-mi">Sobre mí</a><a href="#hobbies">Hobbies</a>
-      <a href="#pecera">Pecera</a>
-    </div>
+    <div className="links">{links.map(([id,es,eng])=><a key={id} href={'#'+id}>{en?eng:es}</a>)}</div>
   </nav>
 }
 
-const portrait=String.raw`
-        |\                       /|
-        |\\                     //|
-        | \\'._             _.'// |
-        |  \:  '.  .---.  .'  :/  |
-        |   ':.  '/ /|\ \'  .:'   |
-         \   _.-'  / | \  '-._   /
-         /.-'  __           __ '-.\
-       .'   .-'  '-.     .-'  '-.  '.
-      / _  (   >O<  )   (  >O<   )  _ \
-      /'    '----.-'  |  '-.----'    '\
-     /_.-  .     /   / \   \     .  -._\
-    ' /-..  : .  \  (___)  /  . :  ..-\
-   --/----:.   '--'._\|/_. '--'   .:----\--
-    /_.-'  '..   .-'  |  '-.   ..'  '-._\
-   '   / /'.  '-. '---^---' .-'  .'\ \  '
-      /.'   '-._ '._     _.' _.-'   '.\
-     '          '-. '---' .-'          '
-                   '.___.'`;
-
-function Lynx({still}){
-  const [phrase,write]=useState('Hola, soy Allan.');
-  const [blink,eyes]=useState(false);
-  useEffect(()=>{
-    if(still)return;
-    let close;
-    const id=setInterval(()=>{eyes(true);close=setTimeout(()=>eyes(false),180)},4000);
-    return ()=>{clearInterval(id);clearTimeout(close);eyes(false)}
-  },[still]);
-  const tokens=tokenize(phrase);
+function Lynx({en,still}){
+  const [phrase,write]=useState(null);
+  const value=phrase??(en?'Try the tokenizer':'Prueba el tokenizador');
+  const tokens=tokenize(value);
   return <article id="lynx">
     <div className="lead">
-      <div className="portrait" aria-hidden="true">
-        <pre>{portrait.split('>O<').map((part,i)=><React.Fragment key={i}>{i>0&&<b>{blink?'---':'>O<'}</b>}{part}</React.Fragment>)}</pre>
-      </div>
+      <Mascot en={en} still={still}/>
       <div>
-        <div className="flag">★ Mi proyecto más ambicioso</div>
+        <div className="flag">★ {en?'My most ambitious project':'Mi proyecto más ambicioso'}</div>
         <h3>Lynx-80M</h3>
-        <p>Quería entender qué pasa entre escribir una pregunta y recibir una respuesta. Así empecé a entrenar desde cero un modelo de lenguaje en español en la CPU de mi portátil.</p>
-        <p>Diseñé un tokenizador y un Transformer de 86,3 millones de parámetros. Ahora estoy trabajando en que Lynx responda con sentido y mantenga el hilo de una conversación.</p>
+        <p>{en?'I wanted to understand what happens between typing a question and getting an answer. So I started training a Spanish language model from scratch on my laptop’s CPU.':'Quería entender qué pasa entre escribir una pregunta y recibir una respuesta. Así empecé a entrenar desde cero un modelo de lenguaje en español en la CPU de mi portátil.'}</p>
+        <p>{en?'I built a tokenizer and an 86.3 million parameter Transformer. I’m now working on getting Lynx to give relevant answers and follow a conversation across multiple turns.':'Diseñé un tokenizador y un Transformer de 86,3 millones de parámetros. Ahora estoy trabajando en que Lynx responda con sentido y mantenga el hilo de una conversación.'}</p>
         <div className="tech">Python · PyTorch · BPE</div>
-        <External href={github+'/Lynx-80M'}>Ver el proyecto</External>
+        <External href={github+'/Lynx-80M'}>{en?'View project':'Ver el proyecto'}</External>
       </div>
     </div>
     <div className="terminal">
-      <label htmlFor="phrase">Prueba el tokenizador de Lynx</label>
-      <p>Escribe una frase para ver cómo Lynx la divide en piezas antes de procesarla.</p>
-      <div className="prompt"><span>&gt;</span><input id="phrase" autoComplete="off" spellCheck="false" maxLength="140" placeholder="Escribe aquí…" value={phrase} onChange={e=>write(e.target.value)}/></div>
+      <label htmlFor="phrase">{en?'How Lynx reads a sentence':'Cómo lee Lynx una frase'}</label>
+      <p>{en?'Type a sentence to see how the tokenizer splits it before the model processes it.':'Escribe una frase para ver cómo la divide el tokenizador antes de procesarla.'}</p>
+      <div className="prompt"><span>&gt;</span><input id="phrase" autoComplete="off" spellCheck="false" maxLength="140" placeholder={en?'Type here…':'Escribe aquí…'} value={value} onFocus={e=>{if(phrase===null)e.target.select()}} onChange={e=>write(e.target.value)}/></div>
       <div className="tokens">{tokens.map((token,i)=><span key={i}>{token.label}<small>{token.id}</small></span>)}</div>
-      <div className="note"><span role="status">{tokens.length} {tokens.length===1?'token':'tokens'}</span> · El punto medio indica un espacio. Cada número identifica una pieza del vocabulario.</div>
+      <div className="note"><span role="status">{tokens.length} {tokens.length===1?'token':'tokens'}</span> · {en?'A middle dot marks a space. Each number is a vocabulary ID.':'El punto medio indica un espacio. Cada número identifica una pieza del vocabulario.'}</div>
     </div>
   </article>
 }
@@ -125,39 +100,84 @@ const bell=String.raw`
       /         \
      /___________\
           (_)`;
-const projects=[
-  {name:'NBA Analytics',repo:'NBA-analytics-proyect',art:basketball,meta:'Python · Pandas · Streamlit',text:'¿Cuánto influye el descanso en un partido? Esa pregunta dio pie a mi primer proyecto de machine learning. Combiné el rendimiento reciente, el descanso y los duelos previos para estimar probabilidades de victoria. Una limitación de mi primera versión es que al calcular la fuerza del equipo una derrota por un punto cuenta igual que una por treinta.'},
-  {name:'Alerts Bot',repo:'alerts-bot',art:bell,meta:'Python · Flask · APScheduler',text:'Automaticé una tarea repetitiva que normalmente implica revisar gráficos uno por uno. El bot analiza datos del mercado cada hora y envía una alerta por Telegram cuando se cumplen las condiciones programadas.'}
-];
-const hobbies=[
-  ['Truco venezolano','truco-venezolano-','Un juego de cartas en 3D con once rivales, señas y salsa de fondo.','[ A♠ ]'],
-  ['Margarita AI','agente-viajes','Un agente de viajes que sugiere planes en la isla de Margarita según tu ubicación y presupuesto.','~ /| ~','https://agente-viajes-orpin.vercel.app'],
-  ['333 Joyas','333-joyas-page','Mi primera web, un catálogo para la joyería de un amigo con pedidos por WhatsApp.','<◇>','https://333-joyas-page.vercel.app']
-];
-function NBAWeight(){
+function NBAWeight({en}){
   const [days,change]=useState(30);
   const weight=Math.exp(-0.01*days);
   return <div className="nba-demo">
-    <label htmlFor="days">¿Cuánto pesa una victoria de hace {days} {days===1?'día':'días'}?</label>
+    <label htmlFor="days">{en?'How much weight does a win from '+days+(days===1?' day':' days')+' ago carry?':'¿Cuánto pesa una victoria de hace '+days+(days===1?' día':' días')+'?'}</label>
     <input id="days" type="range" min="1" max="180" value={days} onChange={e=>change(Number(e.target.value))}/>
-    <output htmlFor="days"><span aria-hidden="true">{'█'.repeat(Math.round(weight*16))}{'░'.repeat(16-Math.round(weight*16))}</span> {(weight*100).toFixed(1).replace('.',',')} %</output>
-    <small>El modelo reduce el peso de cada victoria según el tiempo transcurrido. El porcentaje indica cuánto peso conserva respecto al día del partido.</small>
+    <output htmlFor="days"><span aria-hidden="true">{'█'.repeat(Math.round(weight*16))}{'░'.repeat(16-Math.round(weight*16))}</span> {(weight*100).toFixed(1).replace('.',en?'.':',')} %</output>
+    <small>{en?'The model gives older wins less weight. This percentage shows how much of the original weight remains.':'El modelo reduce el peso de cada victoria según el tiempo transcurrido. El porcentaje indica cuánto peso conserva respecto al día del partido.'}</small>
   </div>
 }
-function Skills(){
-  return <section id="habilidades">
-    <h2>Habilidades y experiencia</h2>
-    <dl>
-      <dt>IA aplicada</dt><dd>Implementación de modelos de inteligencia artificial, conexión de herramientas con MCP y generación aumentada por recuperación (RAG).</dd>
-      <dt>Datos</dt><dd>Power BI, SQL y Python para preparar datos, analizarlos y construir visualizaciones.</dd>
-      <dt>Desarrollo web</dt><dd>React, Next.js y TypeScript para la interfaz. Python, Flask y Supabase para servicios y datos.</dd>
-      <dt>Git y GitHub</dt><dd>Dominio de GitHub para gestionar repositorios, trabajar con ramas, resolver conflictos y publicar versiones.</dd>
-    </dl>
+function Projects({en,still}){
+  const projects=[
+    {name:'NBA Analytics',repo:'NBA-analytics-proyect',art:basketball,meta:'Python · Pandas · Streamlit',text:en?'How much does rest matter in basketball? For my first machine learning project I combined recent performance, rest days and head-to-head results to estimate win probabilities. One limitation I found is that my team strength calculation treats a one-point loss and a thirty-point loss the same.':'¿Cuánto influye el descanso en un partido? Esa pregunta dio pie a mi primer proyecto de machine learning. Combiné el rendimiento reciente, el descanso y los duelos previos para estimar probabilidades de victoria. En mi primera versión, al calcular la fuerza del equipo, una derrota por un punto cuenta igual que una por treinta.'},
+    {name:'Alerts Bot',repo:'alerts-bot',art:bell,meta:'Python · Flask · APScheduler',text:en?'I automated a task that usually involves reviewing charts one at a time. The bot checks market data every hour and sends a Telegram alert when the conditions I set are met.':'Automaticé una tarea repetitiva que normalmente implica revisar gráficos uno por uno. El bot analiza datos del mercado cada hora y envía una alerta por Telegram cuando se cumplen las condiciones programadas.'}
+  ];
+  return <section id="proyectos">
+    <h2>{en?'Technical projects':'Proyectos técnicos'}</h2>
+    <Lynx en={en} still={still}/>
+    {projects.map(p=><article key={p.name} className="project" id={p.repo==='alerts-bot'?'alerts':'nba'}>
+      <pre aria-hidden="true">{p.art}</pre>
+      <div><h3>{p.name}</h3><p>{p.text}</p><div className="tech">{p.meta}</div>
+      <External href={github+'/'+p.repo}>{en?'View code':'Ver código'}</External>
+      {p.art===basketball&&<NBAWeight en={en}/>}</div>
+    </article>)}
   </section>
 }
-function App(){
-  const [still,pause]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
+function About({en,setNight,still}){
+  return <section id="sobre-mi">
+    <h2>{en?'About me':'Sobre mí'}</h2>
+    <div className="about">
+      <div>
+        <p>{en?'I’m Allan Arcia, an Actuarial Science student at Universidad Central de Venezuela. My first machine learning project started with NBA games. Today I train a Spanish language model on my laptop.':'Soy Allan Arcia. Estudio Ciencias Actuariales en la Universidad Central de Venezuela. Empecé intentando predecir partidos de la NBA y terminé entrenando un modelo de lenguaje en mi portátil.'}</p>
+        <p>{en?'I enjoy figuring out why a model behaves the way it does and turning that knowledge into software people can use. I’m looking for a team where I can build web applications and automate repetitive work with AI.':'Me gusta entender por qué un modelo se comporta de cierta manera y convertir lo que aprendo en herramientas útiles. Busco un equipo donde pueda desarrollar aplicaciones web y automatizar tareas repetitivas con IA.'}</p>
+        <a href="#contacto">{en?'Get in touch':'Hablemos'} ↓</a>
+      </div>
+      <Laptop en={en} still={still} setNight={setNight}/>
+    </div>
+  </section>
+}
+
+function Footer({en}){
+  const [count,update]=useState(0);
   useEffect(()=>{
+    const root=document.querySelector('main');
+    const compute=()=>update(tokenize(root.innerText).length);
+    let timer;
+    const observer=new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(compute,220)});
+    observer.observe(root,{characterData:true,childList:true,subtree:true});compute();
+    return ()=>{clearTimeout(timer);observer.disconnect()};
+  },[en]);
+  return <footer><span title={en?'Visible text in the main sections, counted by the Lynx tokenizer.':'Texto visible de las secciones principales, contado con el tokenizador de Lynx.'}>
+    {en?'Tokens spent on this page':'Tokens invertidos en esta página'} <b>{count.toLocaleString(en?'en-US':'es-VE')}</b><br/>
+    {en?'Plus the ones I spent asking “why?”':'Y eso sin contar los «¿por qué no funciona?»'}</span>
+    <a href="#inicio">↑ {en?'Back to top':'Volver arriba'}</a>
+  </footer>
+}
+
+function App(){
+  const [en,setEn]=useState(()=>{
+    const param=new URLSearchParams(location.search).get('lang');
+    if(['es','en'].includes(param))return param==='en';
+    try{return localStorage.getItem('lang')==='en'}catch{return false}
+  });
+  const [night,setNight]=useState(false);
+  const [still,reduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const select=value=>{
+    setEn(value);
+    const lang=value?'en':'es';
+    try{localStorage.setItem('lang',lang)}catch{}
+    try{const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch{}
+  };
+  useEffect(()=>{
+    document.documentElement.lang=en?'en':'es';
+    document.title='Allan Arcia ~ '+(en?'Creator of Lynx-80M':'Creador de Lynx-80M');
+  },[en]);
+  useEffect(()=>{
+    const pref=matchMedia('(prefers-reduced-motion: reduce)');
+    const change=()=>reduced(pref.matches);pref.addEventListener('change',change);
     const scroll=()=>{const distance=document.documentElement.scrollHeight-innerHeight;
       document.documentElement.style.setProperty('--scroll',Math.max(0,Math.min(1,scrollY/Math.max(1,distance))))};
     scroll();window.addEventListener('scroll',scroll,{passive:true});
@@ -166,64 +186,25 @@ function App(){
     },{threshold:.02});
     document.querySelectorAll('section, .project').forEach(el=>watch.observe(el));
     const id=location.hash.slice(1);
-    if(id)requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant'}));
-    return ()=>{watch.disconnect();window.removeEventListener('scroll',scroll)};
+    if(id)document.fonts.ready.then(()=>requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant'})));
+    return ()=>{watch.disconnect();window.removeEventListener('scroll',scroll);pref.removeEventListener('change',change)};
   },[]);
   return <div className={still?'site still':'site'}>
     <div className="progress"/>
-    <Navigation still={still} toggle={()=>pause(!still)}/>
-    <Skyline still={still}/>
+    <Navigation en={en} select={select}/>
+    <Skyline en={en} still={still} night={night} setNight={setNight}/>
     <div className="status">
-      <span><i/> Disponible para trabajar</span>
-      <Counter/>
+      <span><i/> {en?'Open to work':'Disponible para trabajar'}</span>
+      <Counter en={en}/>
     </div>
     <main>
-      <section id="proyectos">
-        <h2>Proyectos técnicos</h2>
-        <Lynx still={still}/>
-        {projects.map(p=><article key={p.name} className="project" id={p.repo==='alerts-bot'?'alerts':'nba'}>
-          <pre aria-hidden="true">{p.art}</pre>
-          <div><h3>{p.name}</h3><p>{p.text}</p><div className="tech">{p.meta}</div>
-          <External href={github+'/'+p.repo}>Ver código</External>
-          {p.repo==='NBA-analytics-proyect'&&<NBAWeight/>}</div>
-        </article>)}
-      </section>
-      <Skills/>
-      <section id="sobre-mi">
-        <h2>Sobre mí</h2>
-        <div className="about">
-          <div><p>Soy Allan Arcia, de Venezuela. Estudio Ciencias Actuariales en la Universidad Central de Venezuela y aspiro a ser desarrollador full stack.</p>
-          <p>Empecé intentando predecir partidos de la NBA y terminé entrenando un modelo de lenguaje en mi portátil. En el camino descubrí que disfruto tanto entender cómo funciona un modelo como encontrarle un uso concreto.</p>
-          <p>Busco una oportunidad para trabajar en equipo, desarrollar aplicaciones e implementar IA para simplificar y optimizar procesos.</p>
-          <External href={github}>Mi perfil de GitHub</External></div>
-          <pre aria-hidden="true">{String.raw`
-   .--------------------.
-   | .----------------. |
-   | |                | |
-   | |  $ hola mundo  | |
-   | |  > _           | |
-   | |                | |
-   | '----------------' |
-   |  o          [===]  |
-   '--------------------'
-         _|______|_
-      .-'----------'-.
-   .--------------------.
-  /_/_/_/_/_/_/_/_/_/_/ /
- /____/___________/___/_/`}</pre>
-        </div>
-      </section>
-      <section id="hobbies">
-        <h2>Hobbies</h2>
-        {hobbies.map(([name,path,desc,art,demo])=><article key={path} className="hobby">
-          <pre aria-hidden="true">{art}</pre>
-          <div><h3>{name}</h3><p>{desc}</p></div>
-          <div><External href={github+'/'+path}>Código</External>{demo&&<External href={demo}>Visitar</External>}</div>
-        </article>)}
-      </section>
-      <Aquarium still={still}/>
+      <Projects en={en} still={still}/>
+      <Skills en={en}/>
+      <About en={en} setNight={setNight} still={still}/>
+      <Hobbies en={en}/>
+      <Contact en={en}/>
     </main>
-    <footer><span>Hecho en Venezuela · Allan Arcia</span><a href="#inicio">↑ Volver arriba</a></footer>
+    <Footer en={en}/>
   </div>
 }
 createRoot(document.getElementById('root')).render(<App/>);

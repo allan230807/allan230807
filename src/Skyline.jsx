@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useRef} from 'react';
 
 // A small, seeded pixel landscape. The skyline remains the same at every visit.
 function landscape(canvas, night, still) {
@@ -129,19 +129,19 @@ function landscape(canvas, night, still) {
   build();draw(0);size.observe(canvas);visibility.observe(canvas);
   return ()=>{active=false;cancelAnimationFrame(frame);size.disconnect();visibility.disconnect()};
 }
-export default function Skyline({still}) {
+export default function Skyline({still,en,night,setNight}) {
   const ref=useRef(null);
-  const [night,setNight]=useState(false);
+
   useEffect(()=>landscape(ref.current,night,still),[night,still]);
   return <header id="inicio">
     <canvas ref={ref} aria-hidden="true"/>
     <div className="welcome">
-      <div className="greeting">¡Hola! Soy</div>
+      <div className="greeting">{en?"Hi, I’m":"¡Hola! Soy"}</div>
       <h1>Allan Arcia<span aria-hidden="true">_</span></h1>
-      <p>Aspirante a full stack</p>
-      <p className="interest">IA aplicada y automatización de procesos</p>
+      <p>{en?'Creator of Lynx-80M':'Creador de Lynx-80M'}</p>
+      <p className="interest">{en?'Applied AI · Automation · Web development':'IA aplicada · Automatización · Desarrollo web'}</p>
     </div>
-    <button className="skyControl" aria-pressed={night} onClick={()=>setNight(!night)}>{night?'☀ Atardecer':'☾ Anochecer'}</button>
-    <a href="#proyectos" className="down">↓ Explorar</a>
+    <button className="skyControl" aria-pressed={night} onClick={()=>setNight(!night)}>{night?(en?'☀ Sunset':'☀ Atardecer'):(en?'☾ Night':'☾ Anochecer')}</button>
+    <a href="#proyectos" className="down">↓ {en?'Explore':'Explorar'}</a>
   </header>
 }

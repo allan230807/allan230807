@@ -4,7 +4,7 @@ El README de la raíz presenta el perfil de GitHub. La página se construye con 
 
 ## Actualización
 
-Con Node.js 24, ejecuta `npm ci` y `npm run dev`. Los textos están en `src/main.jsx`, la portada en `src/Skyline.jsx`, la pecera en `src/Aquarium.jsx` y los estilos en `src/style.css`.
+Con Node.js 24, ejecuta `npm ci` y `npm run dev`. Los textos están en `src/main.jsx`, la portada en `src/Skyline.jsx`, el terminal simulado en `src/Laptop.jsx`, los proyectos personales y habilidades en `src/Showcase.jsx`, el contacto en `src/Contact.jsx` y los estilos en `src/style.css`.
 
 Ejecuta `npm test` y `npm run build`. Incluye el archivo generado `docs/index.html` junto con los cambios de código en el commit. Es un HTML autónomo que también se puede abrir en local. Para cambiar el perfil edita el README. La imagen estática de GitHub está en `assets/portada.png`.
 
@@ -14,3 +14,10 @@ Ejecuta `npm test` y `npm run build`. Incluye el archivo generado `docs/index.ht
 - El ejemplo de la NBA usa el factor temporal de [calcular_fuerza_viva](https://github.com/allan230807/NBA-analytics-proyect/blob/main/predict.py), con decaimiento de 0,01 por día.
 - El contador decorativo comienza en 30. Cada carga en GitHub Pages realiza una petición a [Abacus](https://abacus.jasoncameron.dev/) sin cookies ni referente. El valor es público y cuenta cargas, incluidas las recargas. En local o si el servicio falla, se muestra un contador independiente del navegador.
 - Las fuentes se incluyen en la compilación. Consulta [las licencias](AVISOS.txt).
+
+
+## Idiomas y recursos
+
+Los enlaces `?lang=es` y `?lang=en` eligen el idioma al abrir la página. El selector guarda la preferencia en el navegador. Los CV de una página se mantienen en `src/CV-Allan-Arcia-ES.pdf` y `src/CV-Allan-Arcia-EN.pdf` y se incluyen en el HTML al compilar.
+
+La mascota usa la hoja de sprites original de Lynx. El terminal funciona en el navegador con comandos predefinidos, sin acceso al sistema del visitante. El pie de página calcula los tokens del texto visible con el tokenizador local de Lynx.

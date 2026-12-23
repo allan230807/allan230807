@@ -1,8 +1,10 @@
-[![Allan Arcia · Aspirante a full stack · IA aplicada y automatización de procesos](assets/portada.png)](https://allan230807.github.io/allan230807/)
+[![Allan Arcia · Creador de Lynx-80M · IA aplicada y automatización de procesos](assets/portada.png)](https://allan230807.github.io/allan230807/)
 
-Estudio Ciencias Actuariales en la Universidad Central de Venezuela. Empecé a explorar el machine learning con partidos de la NBA y hoy entreno un modelo de lenguaje en español en mi portátil. Busco una oportunidad para desarrollar aplicaciones full stack e implementar IA para optimizar procesos.
+Estudio Ciencias Actuariales en la Universidad Central de Venezuela. Empecé a explorar el machine learning con partidos de la NBA y hoy entreno un modelo de lenguaje en español en mi portátil. Me interesa el desarrollo web y la implementación de IA para optimizar procesos.
 
-**[Visita mi portfolio](https://allan230807.github.io/allan230807/)** · [Prueba el tokenizador](https://allan230807.github.io/allan230807/#lynx) · [Dales de comer a los peces](https://allan230807.github.io/allan230807/#pecera)
+**[Portfolio en español](https://allan230807.github.io/allan230807/?lang=es)** · **[Portfolio in English](https://allan230807.github.io/allan230807/?lang=en)** · [Prueba el tokenizador](https://allan230807.github.io/allan230807/#lynx)
+
+[Contacto](mailto:ararciahurtado@gmail.com) · [CV en español](https://github.com/allan230807/allan230807/raw/main/src/CV-Allan-Arcia-ES.pdf) · [English résumé](https://github.com/allan230807/allan230807/raw/main/src/CV-Allan-Arcia-EN.pdf)
 
 ## Proyectos técnicos
 
@@ -29,12 +31,6 @@ Automaticé el análisis periódico de datos de mercado con Python, Flask y APSc
 
 [Truco venezolano en 3D](https://github.com/allan230807/truco-venezolano-) · [Margarita AI, agente de viajes](https://github.com/allan230807/agente-viajes) · [333 Joyas](https://github.com/allan230807/333-joyas-page)
 
-```text
-    .     o                              o
-     o                 <°)))><          .       ><o>
-   ><(((°>       o                  .                    (|
-  (|           >==(:>           <@))><         .        )||
- )||    .     .        _.---._             .     .     (|||
-```
+[Abre mi terminal interactivo](https://allan230807.github.io/allan230807/#sobre-mi) y prueba el comando `lynx`.
 
 [Cómo funciona la web y cómo actualizarla](DESARROLLO.md)
