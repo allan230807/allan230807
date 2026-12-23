@@ -4,7 +4,7 @@ Estudio Ciencias Actuariales en la Universidad Central de Venezuela. Empecé a e
 
 **[Portfolio en español](https://allan230807.github.io/allan230807/?lang=es)** · **[Portfolio in English](https://allan230807.github.io/allan230807/?lang=en)** · [Prueba el tokenizador](https://allan230807.github.io/allan230807/#lynx)
 
-[Contacto](mailto:ararciahurtado@gmail.com) · [CV en español](https://github.com/allan230807/allan230807/raw/main/src/CV-Allan-Arcia-ES.pdf) · [English résumé](https://github.com/allan230807/allan230807/raw/main/src/CV-Allan-Arcia-EN.pdf)
+[Correo](mailto:ararciahurtado@gmail.com) · [LinkedIn](https://www.linkedin.com/in/allan-arcia-38bbb22a5/) · [CV en español](https://allan230807.github.io/allan230807/CV-Allan-Arcia-ES.pdf) · [English résumé](https://allan230807.github.io/allan230807/CV-Allan-Arcia-EN.pdf)
 
 ## Proyectos técnicos
 
@@ -14,15 +14,15 @@ Mi proyecto más ambicioso. Estoy entrenando desde cero un Transformer en españ
 
 ### [NBA Analytics](https://github.com/allan230807/NBA-analytics-proyect)
 
-Mi primer proyecto de machine learning. Usé Python y datos históricos de la NBA para explorar cuánto influyen el descanso y el rendimiento reciente en un partido. En Streamlit comparo las predicciones con los resultados reales.
+Mi primer proyecto de machine learning. Usé Python y datos de 5.228 partidos distintos de cuatro temporadas para explorar cuánto influyen el descanso y el rendimiento reciente en un partido. En Streamlit comparo las predicciones con los resultados reales.
 
 ### [Alerts Bot](https://github.com/allan230807/alerts-bot)
 
-Automaticé el análisis periódico de datos de mercado con Python, Flask y APScheduler. Cuando se cumplen las condiciones programadas, el bot envía una alerta por Telegram.
+Automaticé el análisis de hasta 25 activos por hora con Python, Flask y APScheduler. Cuando se cumplen las condiciones programadas, el bot envía una alerta por Telegram.
 
 ## Experiencia en equipo
 
-En [Colisiones California](https://github.com/nahomiherrera1515-beep/Colisiones-California) trabajé en el modelo de datos, las exportaciones a Parquet, las cargas en la nube y un cuestionario en vivo con Streamlit y MotherDuck. [Ver mis contribuciones](https://github.com/nahomiherrera1515-beep/Colisiones-California/commits/main/?author=allan230807) · [Ver los nueve proyectos](https://allan230807.github.io/allan230807/#experiencia)
+En [Colisiones California](https://github.com/nahomiherrera1515-beep/Colisiones-California) trabajé en el modelo de datos, las exportaciones a Parquet, las cargas en la nube y un cuestionario en vivo con Streamlit y MotherDuck. [Ver mis contribuciones](https://github.com/nahomiherrera1515-beep/Colisiones-California/commits/main/?author=allan230807) · [Ver experiencia en proyectos](https://allan230807.github.io/allan230807/#experiencia)
 
 ## Formación
 
@@ -39,7 +39,7 @@ En [Colisiones California](https://github.com/nahomiherrera1515-beep/Colisiones-
 
 ## Hobbies
 
-[Truco venezolano en 3D](https://github.com/allan230807/truco-venezolano-) · [Margarita AI, agente de viajes](https://github.com/allan230807/agente-viajes) · [333 Joyas](https://github.com/allan230807/333-joyas-page)
+[Truco venezolano en 3D](https://github.com/allan230807/truco-venezolano-) · [Margarita AI · 65 opciones locales](https://github.com/allan230807/agente-viajes) · [333 Joyas · 10 tejidos animados](https://github.com/allan230807/333-joyas-page)
 
 [Abre el Macintosh](https://allan230807.github.io/allan230807/#macintosh) y escribe `jugar` para probar **Token Drop**. Ayuda a Lynx a atrapar diez monedas sin perder sus tres vidas.
 

@@ -51,6 +51,26 @@ export default function Keyboard({en,host,press,game}){
       node.removeEventListener('input',onInput);map.forEach(clearTimeout);map.clear();
     };
   },[host]);
+  const repeat=useRef(null),repeated=useRef(false),latest=useRef(press);
+  latest.current=press;
+  function stopRepeat(){
+    clearTimeout(repeat.current);
+    repeat.current=null;
+  }
+  useEffect(()=>stopRepeat,[]);
+  function hold(e,key){
+    repeated.current=false;
+    if(e.pointerType!=='touch'||!e.isPrimary)return;
+    stopRepeat();
+    flash(key);
+    if(!['Backspace','ArrowLeft','ArrowRight'].includes(key))return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    function step(){
+      repeated.current=true;latest.current(key);flash(key);
+      repeat.current=setTimeout(step,95);
+    }
+    repeat.current=setTimeout(step,460);
+  }
   function type(key){
     flash(key);
     if(key==='Shift'){setShift(!shift);more(false);return}
@@ -65,7 +85,9 @@ export default function Keyboard({en,host,press,game}){
       return <button type="button" key={key} data-key={key}
         aria-label={special?special[en?2:1]:key.toUpperCase()} aria-pressed={mode}
         className={(special?'mod ':'')+(activeGame?'gamekey':'')}
-        onMouseDown={e=>e.preventDefault()} onClick={()=>type(key)}>
+        onPointerDown={e=>hold(e,key)} onPointerUp={stopRepeat} onPointerCancel={stopRepeat}
+        onLostPointerCapture={stopRepeat} onContextMenu={e=>e.preventDefault()}
+        onMouseDown={e=>e.preventDefault()} onClick={e=>{if(!repeated.current||!e.detail)type(key);repeated.current=false}}>
         {key===' '?en?'space':'esp':key==='Symbols'&&extra?'123':special?special[0]:key.toUpperCase()}
       </button>
     })}</div>)}

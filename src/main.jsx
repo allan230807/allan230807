@@ -1,4 +1,4 @@
-import React,{useState,useEffect} from 'react';
+import React,{useState,useEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-600.css';
@@ -13,7 +13,7 @@ import Mascot from './Mascot';
 import {Hobbies} from './Showcase';
 import Skills from './Skills';
 import {Experience,Education} from './TrackRecord';
-import Contact from './Contact';
+import Contact,{ResumeLink} from './Contact';
 import {tokenize} from './tokenize.mjs';
 
 const github='https://github.com/allan230807';
@@ -21,32 +21,19 @@ function External({href,children}){
   return <a href={href} target="_blank" rel="noopener noreferrer">{children} <span aria-hidden="true">↗</span></a>
 }
 
-function Counter({en}){
-  const [counter,show]=useState([30,'Visitas']);
-  useEffect(()=>{
-    const local=()=>{
-      try {
-        const value=Math.max(30,Number(localStorage.getItem('allan-visits'))||30);
-        localStorage.setItem('allan-visits',String(value+1));
-        show([value,'Visitas locales']);
-      } catch {show([30,'Visitas locales'])}
-    };
-    if(location.hostname!=='allan230807.github.io')return local();
-    fetch('https://abacus.jasoncameron.dev/hit/allan230807-portfolio-v1/pages',{
-      credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(5500)
-    }).then(r=>r.json()).then(({value})=>{
-      if(!Number.isSafeInteger(value)||value<1)throw Error();
-      show([value+29,'Visitas']);
-    }).catch(local);
-  },[]);
-  return <div className="counter" title={en?'Retro counter starting at 30. Each page load counts as a visit.':'Contador retro que empieza en 30. Cada carga suma una visita.'}>
-    <small>{en?(counter[1]==='Visitas'?'Visits':'Local visits'):counter[1]}</small><span>{String(counter[0]).padStart(6,'0')}</span>
-  </div>
-}
-
 function Navigation({en,select}){
-  const links=[['proyectos','Proyectos','Projects'],['habilidades','Habilidades','Skills'],['experiencia','Experiencia','Experience'],['formacion','Formación','Education'],['sobre-mi','Sobre mí','About'],['hobbies','Hobbies','Hobbies'],['contacto','Contacto','Contact']];
-  return <nav aria-label={en?'Sections':'Secciones'}>
+  const [open,setOpen]=useState(false);
+  const menu=useRef(null),toggle=useRef(null);
+  useEffect(()=>{
+    if(!open)return;
+    const close=e=>{if(!menu.current.contains(e.target))setOpen(false)};
+    document.addEventListener('pointerdown',close);
+    document.addEventListener('focusin',close);
+    return ()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('focusin',close)};
+  },[open]);
+  const links=[['proyectos','Proyectos','Projects'],['habilidades','Habilidades','Skills'],['experiencia','Experiencia','Experience'],['formacion','Formación','Education'],['sobre-mi','Sobre mí','About'],['macintosh','Macintosh','Macintosh'],['hobbies','Hobbies','Hobbies'],['contacto','Contacto','Contact']];
+  return <nav ref={menu} onClick={e=>{if(e.target.closest('a'))setOpen(false)}}
+    onKeyDown={e=>{if(open&&e.key==='Escape'){setOpen(false);toggle.current.focus()}}} aria-label={en?'Sections':'Secciones'}>
     <div className="mast">
       <a href="#inicio" className="logo"><span aria-hidden="true">~/</span>allan230807</a>
       <div className="right">
@@ -55,9 +42,13 @@ function Navigation({en,select}){
           <button lang="en" aria-label="English" aria-pressed={en} onClick={()=>select(true)}>EN</button>
         </div>
         <External href={github}>GitHub</External>
+        <ResumeLink en={en} compact/>
+        <button ref={toggle} className="menuToggle" aria-label={en?'Menu':'Menú'} aria-controls="sections" aria-expanded={open} onClick={()=>setOpen(!open)}>
+          <span aria-hidden="true">{open?'×':'☰'}</span>
+        </button>
       </div>
     </div>
-    <div className="links">{links.map(([id,es,eng])=><a key={id} href={'#'+id}>{en?eng:es}</a>)}</div>
+    <div id="sections" className={open?"links open":"links"}>{links.map(([id,es,eng])=><a key={id} className={id==='macintosh'?'macLink':undefined} href={'#'+id}>{en?eng:es}</a>)}</div>
   </nav>
 }
 
@@ -73,8 +64,10 @@ function Lynx({en,still}){
         <h3>Lynx-80M</h3>
         <p>{en?'I wanted to understand what happens between typing a question and getting an answer. So I started training a Spanish language model from scratch on my laptop’s CPU.':'Quería entender qué pasa entre escribir una pregunta y recibir una respuesta. Así empecé a entrenar desde cero un modelo de lenguaje en español en la CPU de mi portátil.'}</p>
         <p>{en?'I built a tokenizer and an 86.3 million parameter Transformer. I’m now working on getting Lynx to give relevant answers and follow a conversation across multiple turns.':'Diseñé un tokenizador y un Transformer de 86,3 millones de parámetros. Ahora estoy trabajando en que Lynx responda con sentido y mantenga el hilo de una conversación.'}</p>
+        <p className="metric">{en?'8.3% fewer tokens on 4,385 messages after doubling the BPE vocabulary to 16,384 entries.':'Un 8,3 % menos de tokens en 4.385 mensajes al duplicar el vocabulario BPE a 16.384 entradas.'}</p>
         <div className="tech">Python · PyTorch · BPE</div>
-        <External href={github+'/Lynx-80M'}>{en?'View project':'Ver el proyecto'}</External>
+        <div className="sources"><External href={github+'/Lynx-80M'}>{en?'View project':'Ver el proyecto'}</External>
+          <External href={github+'/Lynx-80M/releases/tag/v0.2.0-preview.t1.5256'}>{en?'Preview weights':'Pesos del modelo'}</External></div>
       </div>
     </div>
     <div className="terminal">
@@ -98,15 +91,15 @@ function NBAWeight({en}){
 }
 function Projects({en,still}){
   const projects=[
-    {name:'NBA Analytics',repo:'NBA-analytics-proyect',art:Court,meta:'Python · Pandas · Streamlit',text:en?'How much does rest matter in basketball? For my first machine learning project I combined recent performance, rest days and head-to-head results to estimate win probabilities. One limitation I found is that my team strength calculation treats a one-point loss and a thirty-point loss the same.':'¿Cuánto influye el descanso en un partido? Esa pregunta dio pie a mi primer proyecto de machine learning. Combiné el rendimiento reciente, el descanso y los duelos previos para estimar probabilidades de victoria. En mi primera versión, al calcular la fuerza del equipo, una derrota por un punto cuenta igual que una por treinta.'},
-    {name:'Alerts Bot',repo:'alerts-bot',art:AlertArt,meta:'Python · Flask · APScheduler',text:en?'I automated a task that usually involves reviewing charts one at a time. The bot checks market data every hour and sends a Telegram alert when the conditions I set are met.':'Automaticé una tarea repetitiva que normalmente implica revisar gráficos uno por uno. El bot analiza datos del mercado cada hora y envía una alerta por Telegram cuando se cumplen las condiciones programadas.'}
+    {name:'NBA Analytics',repo:'NBA-analytics-proyect',art:Court,meta:'Python · Pandas · Streamlit',metric:en?'5,228 games · 4 seasons':'5.228 partidos · 4 temporadas',text:en?'How much does rest matter in basketball? For my first machine learning project, I combined rest days, recent form and head-to-head results to estimate win probabilities. I built a dashboard to check estimates against actual scores.':'¿Cuánto influye el descanso en un partido? En mi primer proyecto de machine learning combiné días de descanso, rendimiento reciente y duelos previos para estimar la probabilidad de victoria. En Streamlit comparé mis estimaciones con los resultados reales.'},
+    {name:'Alerts Bot',repo:'alerts-bot',art:AlertArt,meta:'Python · Flask · APScheduler',metric:en?'Hourly scans · Up to 25 assets per analysis':'Cada hora · Hasta 25 activos por análisis',text:en?'Instead of checking charts one at a time, I scheduled a Python task to look for unusual price movements. The bot ranks the results and sends a summary to Telegram.':'Para dejar de revisar gráficos uno por uno, programé una tarea en Python que busca movimientos de precio inusuales. El bot ordena los resultados y envía un resumen a Telegram.'}
   ];
   return <section id="proyectos">
     <h2>{en?'Technical projects':'Proyectos técnicos'}</h2>
     <Lynx en={en} still={still}/>
     {projects.map(p=><article key={p.name} className="project" id={p.repo==='alerts-bot'?'alerts':'nba'}>
       <p.art en={en} still={still}/>
-      <div><h3>{p.name}</h3><p>{p.text}</p><div className="tech">{p.meta}</div>
+      <div><h3>{p.name}</h3><div className="metric">{p.metric}</div><p>{p.text}</p><div className="tech">{p.meta}</div>
       <External href={github+'/'+p.repo}>{en?'View code':'Ver código'}</External>
       {p.art===Court&&<NBAWeight en={en}/>}</div>
     </article>)}
@@ -147,16 +140,28 @@ function App(){
   useEffect(()=>{
     const pref=matchMedia('(prefers-reduced-motion: reduce)');
     const change=()=>reduced(pref.matches);pref.addEventListener('change',change);
-    const scroll=()=>{const distance=document.documentElement.scrollHeight-innerHeight;
-      document.documentElement.style.setProperty('--scroll',Math.max(0,Math.min(1,scrollY/Math.max(1,distance))))};
+    const progress=document.querySelector('.progress');
+    let frame;
+    const update=()=>{
+      frame=null;
+      const distance=document.documentElement.scrollHeight-innerHeight;
+      progress.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,distance)))+')';
+    };
+    const scroll=()=>{if(frame==null)frame=requestAnimationFrame(update)};
+    const size=new ResizeObserver(scroll);
+    size.observe(document.body);
+    window.addEventListener('resize',scroll);
     scroll();window.addEventListener('scroll',scroll,{passive:true});
     const watch=new IntersectionObserver(entries=>{
-      for(const e of entries)if(e.isIntersecting){e.target.classList.add('seen');watch.unobserve(e.target)}
-    },{threshold:.02});
-    document.querySelectorAll('section, .project').forEach(el=>watch.observe(el));
+      for(const e of entries){
+        e.target.classList.toggle('offscreen',!e.isIntersecting);
+        if(e.isIntersecting)e.target.classList.add('seen');
+      }
+    },{rootMargin:'36px 0px'});
+    document.querySelectorAll('header,section>h2,.lead,.terminal,.project,.skillrack,.timeline article,.awards,.education article,.mac,.hobbygrid article,.meter').forEach(el=>watch.observe(el));
     const id=location.hash.slice(1);
     if(id)document.fonts.ready.then(()=>requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant'})));
-    return ()=>{watch.disconnect();window.removeEventListener('scroll',scroll);pref.removeEventListener('change',change)};
+    return ()=>{watch.disconnect();size.disconnect();cancelAnimationFrame(frame);window.removeEventListener('resize',scroll);window.removeEventListener('scroll',scroll);pref.removeEventListener('change',change)};
   },[]);
   return <div className={still?'site still':'site'}>
     <div className="progress"/>
@@ -164,7 +169,8 @@ function App(){
     <Skyline en={en} still={still} night={night} setNight={setNight}/>
     <div className="status">
       <span><i/> {en?'Open to work':'Disponible para trabajar'}</span>
-      <Counter en={en}/>
+      <ResumeLink en={en}/>
+      <a className="contactJump" href="#contacto">{en?'Contact':'Contacto'} ↓</a>
     </div>
     <main>
       <Projects en={en} still={still}/>

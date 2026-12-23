@@ -6,17 +6,21 @@ export default function TokenMeter({en,still}){
   const [visible,setVisible]=useState(false),[round,replay]=useState(0);
   const footer=useRef(null),last=useRef(0);
   useEffect(()=>{
-    const root=document.querySelector('main');
-    const compute=()=>setTotal(tokenize(root.innerText).length);
     const watch=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
     watch.observe(footer.current);
+    return ()=>watch.disconnect();
+  },[]);
+  useEffect(()=>{
+    if(!visible)return;
+    const root=document.querySelector('main');
+    const compute=()=>setTotal(tokenize(root.innerText).length);
     let timer;
     const observer=new MutationObserver(()=>{
       clearTimeout(timer);timer=setTimeout(compute,220);
     });
     observer.observe(root,{characterData:true,childList:true,subtree:true});compute();
-    return ()=>{clearTimeout(timer);observer.disconnect();watch.disconnect()};
-  },[]);
+    return ()=>{clearTimeout(timer);observer.disconnect()};
+  },[visible]);
   useEffect(()=>{
     if(!visible){last.current=0;display(0);return}
     if(still){display(total);return}

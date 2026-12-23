@@ -10,7 +10,7 @@ export function Court({en,still}){
   useEffect(()=>{
     const el=canvas.current,ctx=el.getContext('2d');
     const image=new Image();
-    let frame,visible=false,last=-1,shot=null,scroll=.5,dirty=true;
+    let pending=false,frame,visible=false,last=-1,shot=null,scroll=.5,dirty=true;
     const rect=(x,y,w,h,ink)=>{
       ctx.fillStyle=ink;ctx.fillRect(Math.round(x),Math.round(y),w,h);
     };
@@ -90,19 +90,22 @@ export function Court({en,still}){
     }
     function tick(time){
       if(!visible)return;
+      if(pending){pending=false;measure()}
       if(dirty||time-last>32){render(time);last=time;dirty=false}
       if(!still||shot!==null)frame=requestAnimationFrame(tick);
     }
+    function queue(){if(visible&&!still)pending=true}
     function refresh(){
-      measure();cancelAnimationFrame(frame);tick(performance.now());
+      cancelAnimationFrame(frame);if(!visible)return;
+      measure();tick(performance.now());
     }
     play.current=()=>{shot=performance.now();refresh()};
     image.onload=refresh;image.src=sprite;
     const watcher=new IntersectionObserver(([e])=>{visible=e.isIntersecting;refresh()});
     watcher.observe(el);
-    window.addEventListener('scroll',measure,{passive:true});
+    window.addEventListener('scroll',queue,{passive:true});
     window.addEventListener('resize',refresh);
-    return ()=>{visible=false;watcher.disconnect();cancelAnimationFrame(frame);image.onload=null;window.removeEventListener('scroll',measure);window.removeEventListener('resize',refresh)};
+    return ()=>{visible=false;watcher.disconnect();cancelAnimationFrame(frame);image.onload=null;window.removeEventListener('scroll',queue);window.removeEventListener('resize',refresh)};
   },[still]);
   return <button className="artButton court" onClick={()=>play.current?.()} aria-label={en?'Shoot a three-pointer with Lynx':'Lanzar un triple con Lynx'}>
     <canvas ref={canvas} width="144" height="104" aria-hidden="true"/>

@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 
 import Keyboard from './Keyboard';
 import TokenDrop from './TokenDrop';
@@ -34,21 +34,47 @@ function response(command,en){
 export default function Macintosh({en,setNight}){
   const [game,setGame]=useState(false);
   const [lines,show]=useState([]),[cmd,write]=useState(''),[rain,matrix]=useState(false);
+  const [native,setNative]=useState(false);
+  const caret=useRef(null);
   const host=useRef(null),gameKey=useRef(null);
   const history=useRef([]),cursor=useRef(0),display=useRef(null),input=useRef(null);
-  useEffect(()=>{if(display.current)display.current.scrollTop=display.current.scrollHeight},[lines,en,game]);
+  useLayoutEffect(()=>{
+    const log=display.current;
+    if(!log)return;
+    const follow=()=>{log.scrollTop=log.scrollHeight};
+    follow();
+    const resize=new ResizeObserver(follow);
+    resize.observe(log);
+    return ()=>resize.disconnect();
+  },[lines,en,game]);
   useEffect(()=>{
     if(!rain)return;
     const timer=setTimeout(()=>matrix(false),3200);
     return ()=>clearTimeout(timer);
   },[rain]);
+  useLayoutEffect(()=>{
+    const field=input.current;
+    if(field&&caret.current!==null){
+      const pos=caret.current;
+      field.setSelectionRange(pos,pos);
+      if(pos===field.value.length)field.scrollLeft=field.scrollWidth;
+      caret.current=null;
+    }
+  },[cmd]);
+  function toggleNative(){
+    const field=input.current;
+    field.blur();
+    field.inputMode=native?'none':'text';
+    if(!native)field.focus({preventScroll:true});
+    setNative(!native);
+  }
   function run(raw){
     const typed=raw.trim();
     if(!typed)return;
     history.current.push(typed);history.current=history.current.slice(-60);cursor.current=history.current.length;
     const key=commandKey(typed);
     write('');matrix(key==='matrix');
-    if(key==='game'){setGame(true);return}
+    if(key==='game'){setNative(false);setGame(true);return}
     if(key==='clear'){show([]);return}
     if(key==='contact')document.getElementById('contacto')?.scrollIntoView();
     if(key==='night'){setNight(n=>!n);document.getElementById('inicio')?.scrollIntoView()}
@@ -73,6 +99,7 @@ export default function Macintosh({en,setNight}){
     }
     const field=input.current;
     if(!field)return;
+    if(native){field.blur();setNative(false)}
     if(!matchMedia('(pointer:coarse)').matches)field.focus({preventScroll:true});
     if(key==='Enter'){run(cmd);return}
     if(['Tab','Escape','ArrowUp','ArrowDown'].includes(key)){
@@ -90,21 +117,21 @@ export default function Macintosh({en,setNight}){
     }
     const next=cmd.slice(0,start)+key+cmd.slice(end);
     if(next.length>field.maxLength)return;
-    write(next);
     const pos=start+key.length;
-    requestAnimationFrame(()=>{
-      if(field.value===next){field.setSelectionRange(pos,pos);field.scrollLeft=field.scrollWidth}
-      if(display.current)display.current.scrollTop=display.current.scrollHeight;
-    });
+    if(next===cmd)field.setSelectionRange(pos,pos);
+    else {caret.current=pos;write(next)}
+    if(display.current)display.current.scrollTop=display.current.scrollHeight;
   }
   function exitGame(){
     setGame(false);if(!matchMedia('(pointer:coarse)').matches)requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
   }
   return <div ref={host} className="mac" id="macintosh">
     <div className="cabinet"><div className="bezel">
-      <div className="shell" onClick={()=>{if(!game&&!getSelection()?.toString())input.current?.focus({preventScroll:true})}}>
+      <div className="shell" onClick={e=>{if(!game&&!e.target.closest('button')&&!getSelection()?.toString())input.current?.focus({preventScroll:true})}}>
         <div className="macbar">
           <span>{game?'Token Drop':'Terminal'}</span>
+          {!game&&<button type="button" className="systemKeys" aria-pressed={native} onClick={toggleNative}
+            aria-label={en?'Use device keyboard':'Usar teclado del dispositivo'}>{native?'Mac':en?'Phone':'Móvil'}</button>}
           <button onClick={()=>game?exitGame():run('game')}>{game?'← Terminal':en?'Play ▶':'Jugar ▶'}</button>
         </div>
         {game?<TokenDrop en={en} onExit={exitGame} gameKey={gameKey}/>:
@@ -115,7 +142,7 @@ export default function Macintosh({en,setNight}){
             <div key={i}><b>~ $ </b>{typed}<div className="answer">{output??response(key,en)}</div></div>)}</div>
           <form onSubmit={e=>{e.preventDefault();run(cmd)}} autoComplete="off">
             <label htmlFor="command">~ $</label>
-            <input ref={input} id="command" aria-label={en?'Terminal command':'Comando de terminal'} maxLength={60} autoCapitalize="off" autoCorrect="off" spellCheck="false" value={cmd} onChange={e=>write(e.target.value)} onKeyDown={keyboard} placeholder={en?'help':'ayuda'}/>
+            <input ref={input} id="command" inputMode={native?'text':'none'} enterKeyHint="go" aria-label={en?'Terminal command':'Comando de terminal'} maxLength={60} autoCapitalize="off" autoCorrect="off" spellCheck="false" value={cmd} onChange={e=>write(e.target.value)} onKeyDown={keyboard} placeholder={en?'help':'ayuda'}/>
             <button type="submit" aria-label={en?'Run command':'Ejecutar comando'}>↵</button>
           </form>
         </div>
@@ -133,6 +160,7 @@ export default function Macintosh({en,setNight}){
         <Keyboard en={en} host={host} game={game} press={press}/>
         <div className="shortcuts">{['whoami','lynx','matrix',en?'game':'jugar'].map(c=><button key={c} onClick={()=>{
           if(game)setGame(false);
+          if(native){input.current?.blur();setNative(false)}
           run(c);
           if(commandKey(c)!=='game'&&!matchMedia('(pointer:coarse)').matches)requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
         }}>{c}</button>)}</div>

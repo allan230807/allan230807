@@ -139,7 +139,7 @@ export default function Skyline({still,en,night,setNight}) {
       <div className="greeting">{en?"Hi, I’m":"¡Hola! Soy"}</div>
       <h1>Allan Arcia<span aria-hidden="true">_</span></h1>
       <p>{en?'Creator of Lynx-80M':'Creador de Lynx-80M'}</p>
-      <p className="interest">{en?'Applied AI · Automation · Web development':'IA aplicada · Automatización · Desarrollo web'}</p>
+      <p className="interest">{en?'Applied AI · Automation':'IA aplicada · Automatización'}<i> · </i><span>{en?'Web development':'Desarrollo web'}</span></p>
     </div>
     <button className="skyControl" aria-pressed={night} onClick={()=>setNight(!night)}>{night?(en?'☀ Sunset':'☀ Atardecer'):(en?'☾ Night':'☾ Anochecer')}</button>
     <a href="#proyectos" className="down">↓ {en?'Explore':'Explorar'}</a>

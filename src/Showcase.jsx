@@ -30,12 +30,12 @@ function Jewel(){
 export function Hobbies({en}){
   const items=[
     ['Truco venezolano','truco-venezolano-',en?'A 3D card game with eleven rivals, secret signals and a salsa soundtrack.':'Un juego de cartas en 3D con once rivales, señas y salsa de fondo.',<img src={game} alt={en?'The corner store at sunset':'La Bodega al atardecer'}/>],
-    ['Margarita AI','agente-viajes',en?'A travel assistant for Margarita Island that suggests plans based on your location and budget.':'Un agente de viajes que sugiere planes en la isla de Margarita según tu ubicación y presupuesto.',<Island/>,'https://agente-viajes-orpin.vercel.app'],
-    ['333 Joyas','333-joyas-page',en?'My first website, a catalog for a friend’s jewelry business with WhatsApp orders.':'Mi primera web, un catálogo para la joyería de un amigo con pedidos por WhatsApp.',<Jewel/>,'https://333-joyas-page.vercel.app']
+    ['Margarita AI','agente-viajes',en?'A travel assistant for Margarita Island. It matches suggestions to your location and budget and switches models on rate limits.':'Recomienda planes en Margarita según tu ubicación y presupuesto. Si alcanza el límite de solicitudes, cambia de modelo.',<Island/>,'https://agente-viajes-orpin.vercel.app',en?'65 local listings · 2 Gemini models':'65 opciones locales · 2 modelos Gemini'],
+    ['333 Joyas','333-joyas-page',en?'My first website. A jeweler can manage the catalog from a phone and receive orders on WhatsApp.':'Mi primera web. El joyero gestiona su catálogo desde el teléfono y recibe pedidos por WhatsApp.',<Jewel/>,'https://333-joyas-page.vercel.app',en?'10 animated chain patterns':'10 tejidos de cadena animados']
   ];
-  return <section id="hobbies"><h2>Hobbies</h2><div className="hobbygrid">{items.map(([name,repo,desc,art,link])=><article key={repo}>
+  return <section id="hobbies"><h2>Hobbies</h2><div className="hobbygrid">{items.map(([name,repo,desc,art,link,metric])=><article key={repo}>
     <a className="cover" href={link||'https://github.com/allan230807/'+repo} aria-label={name} target="_blank" rel="noreferrer">{art}</a>
-    <h3>{name}</h3><p>{desc}</p>
+    <h3>{name}</h3>{metric&&<small className="metric">{metric}</small>}<p>{desc}</p>
     <div><a href={'https://github.com/allan230807/'+repo} target="_blank" rel="noreferrer">{en?'Code':'Código'} ↗</a>{link&&<a href={link} target="_blank" rel="noreferrer">{en?'Visit':'Visitar'} ↗</a>}</div>
   </article>)}</div></section>
 }

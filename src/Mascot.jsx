@@ -9,8 +9,11 @@ export default function Mascot({en,still}){
   useEffect(()=>{
     if(still)return;
     const element=ref.current;
-    let frame,timeout;
+    let frame,timeout,visible=false;
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting});
+    observer.observe(element);
     const move=(e)=>{
+      if(!visible||e.pointerType==="touch")return;
       const box=element.getBoundingClientRect();
       if(box.bottom<0||box.top>innerHeight)return;
       cancelAnimationFrame(frame);
@@ -21,11 +24,12 @@ export default function Mascot({en,still}){
       });
     };
     const blink=setInterval(()=>{
+      if(!visible)return;
       setPose(p=>p===0?4:p);
       timeout=setTimeout(()=>setPose(p=>p===4?0:p),165);
     },4200);
     window.addEventListener('pointermove',move,{passive:true});
-    return ()=>{window.removeEventListener('pointermove',move);clearInterval(blink);clearTimeout(timeout);cancelAnimationFrame(frame)};
+    return ()=>{observer.disconnect();window.removeEventListener('pointermove',move);clearInterval(blink);clearTimeout(timeout);cancelAnimationFrame(frame)};
   },[still]);
   useEffect(()=>()=>clearTimeout(timer.current),[]);
   function react(){

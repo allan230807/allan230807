@@ -1,7 +1,13 @@
 import React,{useState} from 'react';
-import esCV from './CV-Allan-Arcia-ES.pdf?inline';
-import enCV from './CV-Allan-Arcia-EN.pdf?inline';
 
+export function ResumeLink({en,compact=false}){
+  const name='CV-Allan-Arcia-'+(en?'EN':'ES')+'.pdf';
+  return <a className={compact?'quickCV':'resume'} href={'./'+name}
+    aria-label={en?'View résumé (PDF)':'Ver CV (PDF)'} target="_blank" rel="noopener">
+    {compact?'CV':en?'View résumé':'Ver CV'} <span aria-hidden="true">{compact?'↗':'PDF ↗'}</span>
+  </a>
+}
+const linkedin='https://www.linkedin.com/in/allan-arcia-38bbb22a5/';
 const email='ararciahurtado@gmail.com';
 
 export default function Contact({en}){
@@ -19,9 +25,14 @@ export default function Contact({en}){
     <div className="address">
       <a href={mail}>{email}</a><button onClick={copyEmail} aria-live="polite">{copy===null?(en?'Copy email':'Copiar correo'):copy?(en?'Copied!':'¡Copiado!'):(en?'Select the address to copy it':'Selecciona el correo para copiarlo')}</button>
     </div>
+    <div className="profiles">
+      <a href="tel:+584241461448">+58 424 146 1448</a>
+      <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href="https://github.com/allan230807" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
     <div className="contact-buttons">
       <a className="boxlink" href={mail}>{en?'Email me':'Escríbeme'} ↗</a>
-      <a className="boxlink" href={en?enCV:esCV} download={'CV-Allan-Arcia-'+(en?'EN':'ES')+'.pdf'}>{en?'Download résumé':'Descargar CV'} ↓ PDF</a>
+      <a className="boxlink" href={'./CV-Allan-Arcia-'+(en?'EN':'ES')+'.pdf'} download={'CV-Allan-Arcia-'+(en?'EN':'ES')+'.pdf'}>{en?'Download résumé':'Descargar CV'} ↓ PDF</a>
     </div>
   </section>
 }
