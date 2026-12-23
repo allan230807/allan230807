@@ -31,6 +31,6 @@ Automaticé el análisis periódico de datos de mercado con Python, Flask y APSc
 
 [Truco venezolano en 3D](https://github.com/allan230807/truco-venezolano-) · [Margarita AI, agente de viajes](https://github.com/allan230807/agente-viajes) · [333 Joyas](https://github.com/allan230807/333-joyas-page)
 
-[Abre mi terminal interactivo](https://allan230807.github.io/allan230807/#sobre-mi) y prueba el comando `lynx`.
+[Abre el Macintosh](https://allan230807.github.io/allan230807/#macintosh) y escribe `jugar` para probar **Token Drop**. Ayuda a Lynx a atrapar diez monedas sin perder sus tres vidas.
 
 [Cómo funciona la web y cómo actualizarla](DESARROLLO.md)

@@ -4,7 +4,7 @@ El README de la raíz presenta el perfil de GitHub. La página se construye con 
 
 ## Actualización
 
-Con Node.js 24, ejecuta `npm ci` y `npm run dev`. Los textos están en `src/main.jsx`, la portada en `src/Skyline.jsx`, el terminal simulado en `src/Laptop.jsx`, los proyectos personales y habilidades en `src/Showcase.jsx`, el contacto en `src/Contact.jsx` y los estilos en `src/style.css`.
+Con Node.js 24, ejecuta `npm ci` y `npm run dev`. Los textos están en `src/main.jsx`, la portada en `src/Skyline.jsx`, el terminal simulado en `src/Macintosh.jsx`, los proyectos personales y habilidades en `src/Showcase.jsx`, el contacto en `src/Contact.jsx` y los estilos en `src/style.css`.
 
 Ejecuta `npm test` y `npm run build`. Incluye el archivo generado `docs/index.html` junto con los cambios de código en el commit. Es un HTML autónomo que también se puede abrir en local. Para cambiar el perfil edita el README. La imagen estática de GitHub está en `assets/portada.png`.
 
@@ -21,3 +21,10 @@ Ejecuta `npm test` y `npm run build`. Incluye el archivo generado `docs/index.ht
 Los enlaces `?lang=es` y `?lang=en` eligen el idioma al abrir la página. El selector guarda la preferencia en el navegador. Los CV de una página se mantienen en `src/CV-Allan-Arcia-ES.pdf` y `src/CV-Allan-Arcia-EN.pdf` y se incluyen en el HTML al compilar.
 
 La mascota usa la hoja de sprites original de Lynx. El terminal funciona en el navegador con comandos predefinidos, sin acceso al sistema del visitante. El pie de página calcula los tokens del texto visible con el tokenizador local de Lynx.
+
+## Interacciones
+
+- `src/ProjectArt.jsx` dibuja la cancha con Canvas y anima el robot con SVG. El desplazamiento controla la posición de Lynx en ambos sentidos. También se puede lanzar un triple o simular una alerta con un clic, un toque o el teclado.
+- `src/commands.mjs` agrupa entradas del terminal. Las respuestas son locales. Los comandos desconocidos reciben una broma en el idioma activo.
+- `src/TokenDrop.jsx` contiene el minijuego. Para empezar, escribe `jugar` o `game` y confirma en la pantalla. Mueve a Lynx con las flechas, A y D, el ratón o el dedo. Atrapa diez monedas y esquiva las X. Con Escape o Terminal vuelves al historial.
+- `src/TokenMeter.jsx` cuenta los tokens de las secciones principales. El marcador animado se activa al llegar al pie de página y ofrece repetir el recuento.

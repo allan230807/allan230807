@@ -6,7 +6,9 @@ import '@fontsource/vt323/latin-400.css';
 import '@fontsource/pixelify-sans/latin-700.css';
 import './style.css';
 import Skyline from './Skyline';
-import Laptop from './Laptop';
+import Macintosh from './Macintosh';
+import TokenMeter from './TokenMeter';
+import {Court,AlertArt} from './ProjectArt';
 import Mascot from './Mascot';
 import {Skills,Hobbies} from './Showcase';
 import Contact from './Contact';
@@ -82,24 +84,6 @@ function Lynx({en,still}){
     </div>
   </article>
 }
-const basketball=String.raw`
-        .------.
-     .-'  \  |  '-.
-    /  '._ \ | _.' \
-   |------\-\|------|
-   |       \ |\     |
-    \    .' \| '.  /
-     '-./    \  .-'
-        '------'`;
-const bell=String.raw`
-          .-.
-     .   _|_|_   .
-   .   .'     '.   .
-  (   /         \   )
-   '  |         |  '
-      /         \
-     /___________\
-          (_)`;
 function NBAWeight({en}){
   const [days,change]=useState(30);
   const weight=Math.exp(-0.01*days);
@@ -112,17 +96,17 @@ function NBAWeight({en}){
 }
 function Projects({en,still}){
   const projects=[
-    {name:'NBA Analytics',repo:'NBA-analytics-proyect',art:basketball,meta:'Python · Pandas · Streamlit',text:en?'How much does rest matter in basketball? For my first machine learning project I combined recent performance, rest days and head-to-head results to estimate win probabilities. One limitation I found is that my team strength calculation treats a one-point loss and a thirty-point loss the same.':'¿Cuánto influye el descanso en un partido? Esa pregunta dio pie a mi primer proyecto de machine learning. Combiné el rendimiento reciente, el descanso y los duelos previos para estimar probabilidades de victoria. En mi primera versión, al calcular la fuerza del equipo, una derrota por un punto cuenta igual que una por treinta.'},
-    {name:'Alerts Bot',repo:'alerts-bot',art:bell,meta:'Python · Flask · APScheduler',text:en?'I automated a task that usually involves reviewing charts one at a time. The bot checks market data every hour and sends a Telegram alert when the conditions I set are met.':'Automaticé una tarea repetitiva que normalmente implica revisar gráficos uno por uno. El bot analiza datos del mercado cada hora y envía una alerta por Telegram cuando se cumplen las condiciones programadas.'}
+    {name:'NBA Analytics',repo:'NBA-analytics-proyect',art:Court,meta:'Python · Pandas · Streamlit',text:en?'How much does rest matter in basketball? For my first machine learning project I combined recent performance, rest days and head-to-head results to estimate win probabilities. One limitation I found is that my team strength calculation treats a one-point loss and a thirty-point loss the same.':'¿Cuánto influye el descanso en un partido? Esa pregunta dio pie a mi primer proyecto de machine learning. Combiné el rendimiento reciente, el descanso y los duelos previos para estimar probabilidades de victoria. En mi primera versión, al calcular la fuerza del equipo, una derrota por un punto cuenta igual que una por treinta.'},
+    {name:'Alerts Bot',repo:'alerts-bot',art:AlertArt,meta:'Python · Flask · APScheduler',text:en?'I automated a task that usually involves reviewing charts one at a time. The bot checks market data every hour and sends a Telegram alert when the conditions I set are met.':'Automaticé una tarea repetitiva que normalmente implica revisar gráficos uno por uno. El bot analiza datos del mercado cada hora y envía una alerta por Telegram cuando se cumplen las condiciones programadas.'}
   ];
   return <section id="proyectos">
     <h2>{en?'Technical projects':'Proyectos técnicos'}</h2>
     <Lynx en={en} still={still}/>
     {projects.map(p=><article key={p.name} className="project" id={p.repo==='alerts-bot'?'alerts':'nba'}>
-      <pre aria-hidden="true">{p.art}</pre>
+      <p.art en={en} still={still}/>
       <div><h3>{p.name}</h3><p>{p.text}</p><div className="tech">{p.meta}</div>
       <External href={github+'/'+p.repo}>{en?'View code':'Ver código'}</External>
-      {p.art===basketball&&<NBAWeight en={en}/>}</div>
+      {p.art===Court&&<NBAWeight en={en}/>}</div>
     </article>)}
   </section>
 }
@@ -135,26 +119,9 @@ function About({en,setNight,still}){
         <p>{en?'I enjoy figuring out why a model behaves the way it does and turning that knowledge into software people can use. I’m looking for a team where I can build web applications and automate repetitive work with AI.':'Me gusta entender por qué un modelo se comporta de cierta manera y convertir lo que aprendo en herramientas útiles. Busco un equipo donde pueda desarrollar aplicaciones web y automatizar tareas repetitivas con IA.'}</p>
         <a href="#contacto">{en?'Get in touch':'Hablemos'} ↓</a>
       </div>
-      <Laptop en={en} still={still} setNight={setNight}/>
+      <Macintosh en={en} setNight={setNight}/>
     </div>
   </section>
-}
-
-function Footer({en}){
-  const [count,update]=useState(0);
-  useEffect(()=>{
-    const root=document.querySelector('main');
-    const compute=()=>update(tokenize(root.innerText).length);
-    let timer;
-    const observer=new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(compute,220)});
-    observer.observe(root,{characterData:true,childList:true,subtree:true});compute();
-    return ()=>{clearTimeout(timer);observer.disconnect()};
-  },[en]);
-  return <footer><span title={en?'Visible text in the main sections, counted by the Lynx tokenizer.':'Texto visible de las secciones principales, contado con el tokenizador de Lynx.'}>
-    {en?'Tokens spent on this page':'Tokens invertidos en esta página'} <b>{count.toLocaleString(en?'en-US':'es-VE')}</b><br/>
-    {en?'Plus the ones I spent asking “why?”':'Y eso sin contar los «¿por qué no funciona?»'}</span>
-    <a href="#inicio">↑ {en?'Back to top':'Volver arriba'}</a>
-  </footer>
 }
 
 function App(){
@@ -204,7 +171,7 @@ function App(){
       <Hobbies en={en}/>
       <Contact en={en}/>
     </main>
-    <Footer en={en}/>
+    <TokenMeter en={en} still={still}/>
   </div>
 }
 createRoot(document.getElementById('root')).render(<App/>);

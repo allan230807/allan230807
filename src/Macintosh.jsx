@@ -1,12 +1,13 @@
 import React,{useEffect,useRef,useState} from 'react';
 
-const commands=['help','whoami','skills','ls','lynx','clear','history','date','pwd','contact'];
+import TokenDrop from './TokenDrop';
+import {commands,shortcuts,commandKey,simulatedReply} from './commands.mjs';
+
 const mascots=[' /\\_/\\','( o.o )',' > ^ <'].join('\n');
-const shortcuts={ayuda:'help',habilidades:'skills',limpiar:'clear',contacto:'contact',fecha:'date',historial:'history','quien soy':'whoami','quién soy':'whoami'};
 function response(command,en){
-  const key=shortcuts[command]||command;
+  const key=command;
   const messages={
-    help:en?'whoami · skills · ls · contact · clear\nTry pressing ↑ for history or Tab to complete.\nHint: try matrix, lynx or sudo.':'whoami · skills · ls · contacto · limpiar\n↑ para el historial y Tab para completar.\nPista: prueba matrix, lynx o sudo.',
+    help:en?'game · whoami · skills · ls · contact · clear\nTry pressing ↑ for history or Tab to complete.\nHint: try matrix, lynx or sudo.':'jugar · whoami · skills · ls · contacto · limpiar\n↑ para el historial y Tab para completar.\nPista: prueba matrix, lynx o sudo.',
     whoami:en?'Allan Arcia · Caracas, Venezuela\nActuarial Science at UCV · Creator of Lynx-80M':'Allan Arcia · Caracas, Venezuela\nCiencias Actuariales en la UCV · Creador de Lynx-80M',
     pwd:'/home/allan',
     skills:'Python · SQL · Power BI · React\nPyTorch · MCP · RAG · GitHub',
@@ -26,13 +27,14 @@ function response(command,en){
   if(key==='café'||key==='cafe')return messages.coffee;
   if(key.startsWith('sudo '))return messages.sudo;
   if(Object.hasOwn(messages,key))return messages[key];
-  return en?'Unknown command. Type help.':'Comando desconocido. Escribe ayuda.';
+  return simulatedReply(key,en);
 }
 
-export default function Laptop({en,setNight,still}){
+export default function Macintosh({en,setNight}){
+  const [game,setGame]=useState(false);
   const [lines,show]=useState([]),[cmd,write]=useState(''),[rain,matrix]=useState(false);
   const history=useRef([]),cursor=useRef(0),display=useRef(null),input=useRef(null);
-  useEffect(()=>{display.current.scrollTop=display.current.scrollHeight},[lines,en]);
+  useEffect(()=>{if(display.current)display.current.scrollTop=display.current.scrollHeight},[lines,en,game]);
   useEffect(()=>{
     if(!rain)return;
     const timer=setTimeout(()=>matrix(false),3200);
@@ -42,8 +44,9 @@ export default function Laptop({en,setNight,still}){
     const typed=raw.trim();
     if(!typed)return;
     history.current.push(typed);history.current=history.current.slice(-60);cursor.current=history.current.length;
-    const lower=typed.toLowerCase(),key=shortcuts[lower]||lower;
+    const key=commandKey(typed);
     write('');matrix(key==='matrix');
+    if(key==='game'){setGame(true);return}
     if(key==='clear'){show([]);return}
     if(key==='contact')document.getElementById('contacto')?.scrollIntoView();
     if(key==='night'){setNight(n=>!n);document.getElementById('inicio')?.scrollIntoView()}
@@ -60,12 +63,20 @@ export default function Laptop({en,setNight,still}){
       if(match){e.preventDefault();write(match)}
     }else if(e.key==='Escape'){write('');matrix(false)}
   }
-  return <div className="laptop">
-    <div className="lid">
-      <div className="shell" onClick={()=>{if(!getSelection()?.toString())input.current.focus({preventScroll:true})}}>
-        <div className="bar"><i/><i/><i/>allan@ucv ~ zsh</div>
+  function exitGame(){
+    setGame(false);requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
+  }
+  return <div className="mac" id="macintosh">
+    <div className="cabinet"><div className="bezel">
+      <div className="shell" onClick={()=>{if(!game&&!getSelection()?.toString())input.current?.focus({preventScroll:true})}}>
+        <div className="macbar">
+          <span>{game?'Token Drop':'Terminal'}</span>
+          <button onClick={()=>game?exitGame():run('game')}>{game?'← Terminal':en?'Play ▶':'Jugar ▶'}</button>
+        </div>
+        {game?<TokenDrop en={en} onExit={exitGame}/>:
         <div ref={display} className="console">
-          <span className="motd">{en?'Type help to explore.':'Escribe ayuda para explorar.'}</span>
+          <div className="startup"><span className="smile" aria-hidden="true">:)</span><span>Allan OS 1.0<br/>{en?'Welcome!':'¡Bienvenido!'}</span></div>
+          <span className="motd">{en?'Type help or game.':'Escribe ayuda o jugar.'}</span>
           <div role="log" aria-live="polite">{lines.map(({typed,key,output},i)=>
             <div key={i}><b>~ $ </b>{typed}<div className="answer">{output??response(key,en)}</div></div>)}</div>
           <form onSubmit={e=>{e.preventDefault();run(cmd)}} autoComplete="off">
@@ -74,11 +85,25 @@ export default function Laptop({en,setNight,still}){
             <button type="submit" aria-label={en?'Run command':'Ejecutar comando'}>↵</button>
           </form>
         </div>
+        }
         {rain&&<div className="matrix" aria-hidden="true">{Array.from({length:22},(_,i)=><span key={i} style={{animationDelay:-i*.19+'s',animationDuration:(1+i%6*.22)+'s'}}>{i%2?'01L0Y0N10X1':'10ア01ン0イ001'}</span>)}</div>}
       </div>
-      <div className="hinge"/>
+      </div>
+      <div className="diskrow">
+        <span className="badge" aria-hidden="true"/><strong>Macintosh</strong><div className="slot"/>
+      </div>
     </div>
-    <div className="base"/>
-    <div className="shortcuts">{['whoami','lynx','matrix'].map(c=><button key={c} onClick={()=>{run(c);input.current?.focus({preventScroll:true})}}>{c}</button>)}</div>
+    <div className="foot"><i/></div>
+    <div className="desk">
+      <div className="keybed">
+        <div aria-hidden="true" className="keys">{Array.from({length:39},(_,i)=><i key={i}/>)}</div>
+        <div className="shortcuts">{['whoami','lynx','matrix',en?'game':'jugar'].map(c=><button key={c} onClick={()=>{
+          if(game)setGame(false);
+          run(c);
+          if(commandKey(c)!=='game')requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
+        }}>{c}</button>)}</div>
+      </div>
+      <div className="mouse" aria-hidden="true"/>
+    </div>
   </div>
 }
